@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Connecting...</title><link rel="stylesheet" href="estilo.css"></head><body>
+<h1>Connecting to TikTok...</h1><p id="m">Sending the authorization to the publisher on this computer.</p>
+<script>
+var q = location.search || "";
+var p = new URLSearchParams(q);
+var porta = 8765;
+try { var st = p.get("state") || ""; var m = st.match(/p(\d{4,5})$/); if (m) porta = parseInt(m[1], 10); } catch (e) {}
+if (p.get("code") || p.get("error")) { location.replace("http://127.0.0.1:" + porta + "/callback" + q); }
+else { document.getElementById("m").textContent = "No authorization code received."; }
+</script></body></html>
